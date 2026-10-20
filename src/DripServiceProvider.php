@@ -4,7 +4,6 @@ namespace Platform\Drip;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Platform\Core\PlatformCore;
@@ -46,7 +45,7 @@ class DripServiceProvider extends ServiceProvider
         if (
             config()->has('drip.routing') &&
             config()->has('drip.navigation') &&
-            Schema::hasTable('modules')
+            PlatformCore::modulesTableExists()
         ) {
             PlatformCore::registerModule([
                 'key'        => 'drip',
