@@ -91,6 +91,12 @@ class DripServiceProvider extends ServiceProvider
         try {
             resolve(\Platform\Organization\Services\EntityLinkRegistry::class)
                 ->register(new \Platform\Drip\Organization\DripEntityLinkProvider());
+
+            // Kunden-Tor: Rechnungen, Zahlungen und Belege auf geteilten Knoten
+            $registry = resolve(\Platform\Organization\Services\EntityLinkRegistry::class);
+            if (method_exists($registry, 'registerShareFinance')) {
+                $registry->registerShareFinance(new \Platform\Drip\Organization\DripShareFinance());
+            }
         } catch (\Throwable $e) {
             // Organization-Modul nicht geladen
         }
