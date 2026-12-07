@@ -10,6 +10,7 @@ Route::get('/groups/{group}', Platform\Drip\Livewire\GroupTransactions::class)->
 Route::get('/categories', Platform\Drip\Livewire\Categories::class)->name('drip.categories');
 Route::get('/rules', Platform\Drip\Livewire\Rules::class)->name('drip.rules');
 Route::get('/invoices', Platform\Drip\Livewire\Invoices::class)->name('drip.invoices');
+Route::get('/recurring-invoices', Platform\Drip\Livewire\RecurringInvoices::class)->name('drip.recurring-invoices');
 Route::get('/transactions/{transaction}', Platform\Drip\Livewire\TransactionDetail::class)->name('drip.transactions.show');
 
 // MOSS-Beleg (PDF/Bild) einer Ausgaben-Transaktion streamen.
