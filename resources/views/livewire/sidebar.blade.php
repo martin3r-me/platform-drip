@@ -43,7 +43,11 @@
                 <span class="text-sm">Offene Belege</span>
             </x-ui-sidebar-item>
         @endif
-        <x-ui-sidebar-item :href="route('drip.banks')" :active="request()->routeIs('drip.banks')">
+        <x-ui-sidebar-item :href="route('drip.recurring-invoices')" :active="request()->routeIs('drip.recurring-invoices')">
+            @svg('heroicon-o-arrow-path', 'w-4 h-4 shrink-0')
+            <span class="text-sm">Wiederkehrende Rechnungen</span>
+        </x-ui-sidebar-item>
+        <x-ui-sidebar-item :href="route('drip.banks')":active="request()->routeIs('drip.banks')">
             @svg('heroicon-o-building-library', 'w-4 h-4 shrink-0')
             <span class="text-sm">Banken</span>
         </x-ui-sidebar-item>
